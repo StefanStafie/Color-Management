@@ -1,105 +1,39 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-	<title>Recunoaste culoarea</title>
-	<link rel="stylesheet" type="text/css" href="css.css">
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Color Recognition</title>
+    <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-	<div id="titlu">
-		<ul>
-			<li>Recunoaste Culoarea</li>
-			<li id="score">Score: 0/10</li>
-	</div>
 
-	<div class="haida">
-	</div>
-	<div class="raspuns">
-	<ul>
-		<li><input type="radio" name="rasp" value="a" id="raspa" ><label for="raspa">Rosu</label><br/></li>
-		<li><input type="radio" name="rasp" value="b" id="raspb" ><label for="raspb">Albastru</label><br/></li>
-		<li><input type="radio" name="rasp" value="c" id="raspc" ><label for="raspc">Verde</label><br/></li>
-		<li><input type="radio" name="rasp" value="d" id="raspd" ><label for="raspd">Galben</label><br/></li>
-	</ul>
-	</div>
-	<div id="results"  ">
-		<button type="button" id="go" class="go">Verifica raspunsul</button>
-	</div>
-	<div id="good">
-		<div id="choice1"></div>
-		<div id="choice2"></div>
-	</div>
+<header class="header">
+    <h1>Color Recognition</h1>
+    <p id="score">Score: 0 / 10</p>
+</header>
 
+<main class="container">
+    <div class="color-box" id="colorBox"></div>
 
-	<script>
-	var i = 0;
-	var j = 0;
-	var x = 5;
-	var color = ['#FF0000','#0000FF','#00FF00','#FFFF00'];
-	var random = function() {
-    return Math.floor(Math.random()*4);
-	};
+    <div class="answers">
+        <button class="answer-btn" data-value="0">Red</button>
+        <button class="answer-btn" data-value="1">Blue</button>
+        <button class="answer-btn" data-value="2">Green</button>
+        <button class="answer-btn" data-value="3">Yellow</button>
+    </div>
 
+    <div class="feedback">
+        <div id="correct" class="correct"></div>
+        <div id="wrong" class="wrong"></div>
+    </div>
 
+	<p class="footer">
+			Updated on <span id="InsertDateHere">2026-04-04 17:20:35</span> by Stafie Stefan @ <a
+				href="https://github.com/StefanStafie/Color-Management">GitHub</a>
+		</p>
+</main>
 
-    
-$(function () {
-   	$(".go").click(function () {
-    	if(i === 0){
-  			x = random();
-   			$(".haida").css('background-color', color[x]);
- 			i = i + 1;
-		}else{
-  			i = i + 1;
-  			if(x===0 && document.getElementById("raspa").checked == true){
-       		 	j++;
-       		 	$("#choice1").fadeIn(10);
-       		 	$("#choice1").fadeOut(1000);
-			}else{if(x===1 && document.getElementById("raspb").checked == true){
-        			j++;
-        			$("#choice1").fadeIn(10);
-       			 	$("#choice1").fadeOut(1000);
-				}else{if(x===2 && document.getElementById("raspc").checked == true){
-       			 		j++;
-       			 		$("#choice1").fadeIn(10);
-       			 		$("#choice1").fadeOut(1000);
-					}else{if(x===3 && document.getElementById("raspd").checked == true){
-       		 				j++;
-       		 				$("#choice1").fadeIn(10);
-       			 			$("#choice1").fadeOut(1000);
-						}else{
-							$("#choice2").fadeIn(10);
-       			 			$("#choice2").fadeOut(1000);
-						}
-					}
-				}
-			}
-       	document.getElementById("score").innerHTML = "Score: " +j+"/10";
-        	
-        if(i===11){
-      		if(j<5){
-   		 		alert("You Scored"+j+"points out of 10. You might want to see a doctor.");
-   		 	}else{if(j<8){
-   		 		alert("You Scored"+j+"points out of 10. Try going to kindergarden, you might learn something.");
-   		 		}else{if(j===10){
-   		 			alert("You Scored"+j+"points out of 10. Great Job");
-   		 			}else{
-   		 				alert("You Scored"+j+"points out of 10. Maybe you misclicked, see if u can get a 10");
-   		 			}
-   		 		}
-   		 	}
-   		 	i = 0;
-        	j = 0;
-        	document.getElementById("score").innerHTML = "Score: " +i+"/10";
-       		location.reload();
-   			}
-		x = random();
-        $(".haida").css('background-color', color[x]);
-        }
-
-        	
-   	});
-});
-
-	</script>
+<script src="app.js"></script>
 </body>
-.
+</html>
