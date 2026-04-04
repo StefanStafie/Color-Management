@@ -21,8 +21,9 @@ function showColor() {
 
 function showFeedback(isCorrect) {
     const el = isCorrect ? correctIcon : wrongIcon;
+    wrongIcon.style.display = 'none'
+    correctIcon.style.display = 'none'
     el.style.display = 'block';
-
     setTimeout(() => {
         el.style.display = 'none';
     }, 800);
